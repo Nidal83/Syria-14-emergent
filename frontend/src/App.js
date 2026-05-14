@@ -1,54 +1,65 @@
-import { useEffect } from "react";
+import React from 'react';
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { I18nProvider, useI18n } from './lib/i18n';
+import { AuthProvider } from './lib/auth';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Properties from './pages/Properties';
+import PropertyDetail from './pages/PropertyDetail';
+import Offices from './pages/Offices';
+import OfficeProfile from './pages/OfficeProfile';
+import Login from './pages/Login';
+import AuthCallback from './pages/AuthCallback';
+import RegisterOffice from './pages/RegisterOffice';
+import Register from './pages/Register';
+import Favorites from './pages/Favorites';
+import OfficeDashboard from './pages/OfficeDashboard';
+import PropertyForm from './pages/PropertyForm';
+import AdminDashboard from './pages/AdminDashboard';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function AppShell() {
+  const loc = useLocation();
+  const { dir } = useI18n();
+  // Auth callback uses URL fragment (#session_id=...). Render it before any route.
+  if (loc.hash?.includes('session_id=')) return <AuthCallback />;
+  const noChrome = loc.pathname === '/login' || loc.pathname === '/auth/callback';
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
+    <div dir={dir} className="min-h-screen flex flex-col bg-background text-foreground">
+      {!noChrome && <Navbar />}
+      <main className="flex-1">
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
+          <Route path="/properties" element={<Properties />} />
+          <Route path="/properties/:id" element={<PropertyDetail />} />
+          <Route path="/offices" element={<Offices />} />
+          <Route path="/offices/:id" element={<OfficeProfile />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/office/register" element={<RegisterOffice />} />
+          <Route path="/office" element={<OfficeDashboard />} />
+          <Route path="/office/properties/:id" element={<PropertyForm />} />
+          <Route path="/favorites" element={<Favorites />} />
+          <Route path="/syria14-admin-portal" element={<AdminDashboard />} />
         </Routes>
-      </BrowserRouter>
+      </main>
+      {!noChrome && <Footer />}
+      <Toaster position="top-center" richColors />
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <I18nProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </AuthProvider>
+    </I18nProvider>
+  );
+}
