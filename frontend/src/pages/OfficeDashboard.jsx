@@ -5,6 +5,7 @@ import { useI18n } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { http } from '../lib/api';
 import BackButton from '../components/BackButton';
+import OfficeAnalytics from '../components/OfficeAnalytics';
 import { Button } from '../components/ui/button';
 import { toast } from 'sonner';
 
@@ -85,7 +86,7 @@ export default function OfficeDashboard() {
       </div>
 
       {props.length === 0 ? <div className="text-center py-12 text-muted-foreground bg-card border border-border rounded-2xl">{t('property.no_results')}</div> :
-        <div className="bg-card border border-border rounded-2xl overflow-hidden">
+        <><div className="bg-card border border-border rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-secondary text-xs uppercase tracking-wider text-muted-foreground">
@@ -116,7 +117,9 @@ export default function OfficeDashboard() {
               </tbody>
             </table>
           </div>
-        </div>}
+        </div>
+        <OfficeAnalytics properties={props} />
+        </>}
 
       {inquiries.length > 0 && (
         <div className="mt-8">

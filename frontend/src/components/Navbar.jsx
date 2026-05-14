@@ -6,6 +6,7 @@ import { useAuth } from '../lib/auth';
 import Logo from './Logo';
 import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel } from './ui/dropdown-menu';
+import NotificationsBell from './NotificationsBell';
 
 export default function Navbar() {
   const { t, lang, setLang } = useI18n();
@@ -64,7 +65,9 @@ export default function Navbar() {
           </Button>
 
           {user ? (
-            <DropdownMenu>
+            <>
+              <NotificationsBell />
+              <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" data-testid="user-menu" className="gap-2">
                   {user.picture ? <img src={user.picture} alt="" className="w-7 h-7 rounded-full" /> : <User className="w-4 h-4" />}
@@ -85,6 +88,7 @@ export default function Navbar() {
                 <DropdownMenuItem onClick={() => { logout(); nav('/'); }} data-testid="menu-logout"><LogOut className="w-4 h-4 me-2" />{t('nav.logout')}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            </>
           ) : (
             <>
               <Button onClick={() => nav('/register')} size="sm" variant="outline" className="hidden sm:inline-flex gap-1.5 border-gold/40 text-foreground hover:bg-gold/10" data-testid="register-button">
