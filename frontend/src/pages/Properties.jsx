@@ -10,7 +10,7 @@ import { Button } from '../components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 
 export default function Properties() {
-  const { t, localize } = useI18n();
+  const { t, localize, lang } = useI18n();
   const [sp, setSp] = useSearchParams();
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -22,7 +22,12 @@ export default function Properties() {
     governorate: sp.get('governorate') || '',
     min_price: sp.get('min_price') || '',
     max_price: sp.get('max_price') || '',
+    min_size: sp.get('min_size') || '',
+    max_size: sp.get('max_size') || '',
     bedrooms: sp.get('bedrooms') || '',
+    bathrooms: sp.get('bathrooms') || '',
+    floor: sp.get('floor') || '',
+    furnished: sp.get('furnished') || '',
     sort: sp.get('sort') || 'newest',
   });
 
@@ -43,7 +48,7 @@ export default function Properties() {
   };
 
   const clear = () => {
-    setFilters({ q: '', purpose: '', property_type: '', governorate: '', min_price: '', max_price: '', bedrooms: '', sort: 'newest' });
+    setFilters({ q: '', purpose: '', property_type: '', governorate: '', min_price: '', max_price: '', min_size: '', max_size: '', bedrooms: '', bathrooms: '', floor: '', furnished: '', sort: 'newest' });
     setSp(new URLSearchParams());
   };
 
@@ -70,7 +75,23 @@ export default function Properties() {
             <Input type="number" placeholder={t('filters.price_from')} value={filters.min_price} onChange={(e) => setFilters({ ...filters, min_price: e.target.value })} data-testid="filter-min" />
             <Input type="number" placeholder={t('filters.price_to')} value={filters.max_price} onChange={(e) => setFilters({ ...filters, max_price: e.target.value })} data-testid="filter-max" />
           </div>
-          <Input type="number" placeholder={t('filters.bedrooms')} value={filters.bedrooms} onChange={(e) => setFilters({ ...filters, bedrooms: e.target.value })} data-testid="filter-bedrooms" />
+          <div className="grid grid-cols-2 gap-2">
+            <Input type="number" placeholder={t('filters.size_from')} value={filters.min_size} onChange={(e) => setFilters({ ...filters, min_size: e.target.value })} data-testid="filter-min-size" />
+            <Input type="number" placeholder={t('filters.size_to')} value={filters.max_size} onChange={(e) => setFilters({ ...filters, max_size: e.target.value })} data-testid="filter-max-size" />
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <Input type="number" placeholder={t('filters.bedrooms')} value={filters.bedrooms} onChange={(e) => setFilters({ ...filters, bedrooms: e.target.value })} data-testid="filter-bedrooms" />
+            <Input type="number" placeholder={t('filters.bathrooms')} value={filters.bathrooms} onChange={(e) => setFilters({ ...filters, bathrooms: e.target.value })} data-testid="filter-bathrooms" />
+            <Input type="number" placeholder={t('property.floor')} value={filters.floor} onChange={(e) => setFilters({ ...filters, floor: e.target.value })} data-testid="filter-floor" />
+          </div>
+          <Select value={filters.furnished} onValueChange={(v) => setFilters({ ...filters, furnished: v === 'any' ? '' : v })}>
+            <SelectTrigger data-testid="filter-furnished"><SelectValue placeholder={lang === 'ar' ? 'الفرش' : 'Furnishing'} /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="any">{t('filters.any')}</SelectItem>
+              <SelectItem value="true">{t('property.furnished')}</SelectItem>
+              <SelectItem value="false">{lang === 'ar' ? 'غير مفروش' : 'Unfurnished'}</SelectItem>
+            </SelectContent>
+          </Select>
           <div className="flex gap-2">
             <Button onClick={apply} className="flex-1 bg-gold hover:bg-[hsl(var(--gold-hover))] text-white" data-testid="filter-apply">{t('filters.apply')}</Button>
             <Button onClick={clear} variant="outline" data-testid="filter-clear">{t('filters.clear')}</Button>

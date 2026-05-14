@@ -298,6 +298,8 @@ async def properties_list(
     max_size: Optional[float] = None,
     bedrooms: Optional[int] = None,
     bathrooms: Optional[int] = None,
+    floor: Optional[int] = None,
+    furnished: Optional[bool] = None,
     featured: Optional[bool] = None,
     office_id: Optional[str] = None,
     sort: str = "newest",
@@ -312,6 +314,8 @@ async def properties_list(
     if city: flt["city"] = {"$regex": city, "$options": "i"}
     if bedrooms is not None: flt["bedrooms"] = {"$gte": bedrooms}
     if bathrooms is not None: flt["bathrooms"] = {"$gte": bathrooms}
+    if floor is not None: flt["floor"] = floor
+    if furnished is not None: flt["furnished"] = furnished
     if featured is not None: flt["featured"] = featured
     if office_id: flt["office_id"] = office_id
     price_q = {}
