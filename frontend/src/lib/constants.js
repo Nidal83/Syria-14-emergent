@@ -44,4 +44,4 @@ export const LOGOS = {
   fullLight: 'https://customer-assets.emergentagent.com/job_b4cb17ff-07ac-43f8-bda8-958ff2500f11/artifacts/65b19oh9_02.png',
 };
 
-export const HERO_BG = 'https://static.prod-images.emergentagent.com/jobs/b4cb17ff-07ac-43f8-bda8-958ff2500f11/images/75e416d4ca712fa9e7060e1bb91b31cdf8985928adb6c3abf0c6c8b8124fc571.png';
+export const HERO_BG = 'https://customer-assets.emergentagent.com/job_syria14-realestate/artifacts/32th8dzn_ChatGPT%20Image%20May%2014%2C%202026%2C%2001_30_39%20PM.png';
